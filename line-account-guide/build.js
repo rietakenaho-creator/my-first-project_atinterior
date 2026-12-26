@@ -413,7 +413,7 @@ async function icon(name, hex, size = 256) {
   // 番号バッジ（メニュー上）
   const bo = 0.26; // 角からの距離
   const badges = [
-    [sx + sw - bo, my + bo], [sx + sw / 3 - bo, my + mh / 2 + bo],
+    [sx + sw * 0.62 - bo, my + bo], [sx + sw - bo, my + mh * 0.12 + bo], [sx + sw / 3 - bo, my + mh / 2 + bo],
     [sx + sw * 2 / 3 - bo, my + mh / 2 + bo], [sx + sw - bo, my + mh / 2 + bo],
   ];
   badges.forEach(([bx, by], i) =>
@@ -423,12 +423,13 @@ async function icon(name, hex, size = 256) {
   // 説明
   const menu = [
     ["ハウスワークの家", "選べるデザイン注文住宅。会社と家づくりの紹介"],
+    ["お部屋をウォークスルー", "AMANOMA 古河の家の中を、歩くように見られる"],
     ["建築実例", "施工事例と ROOM TOUR 動画が見られる"],
     ["家づくりBOOKプレゼント", "オリジナル家づくりBOOKを受け取れる"],
     ["見学予約", "展示場の見学をその場で予約できる"],
   ];
   menu.forEach(([head, body], i) => {
-    const y = 1.45 + i * 1.3;
+    const y = 1.35 + i * 1.08;
     s.addText(String(i + 1), { x: 6.0, y, w: 0.5, h: 0.5, shape: pres.shapes.OVAL, fill: { color: C.accent1 },
       color: C.background1, fontSize: 16, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true,
       objectName: `menu-num-${i + 1}` });
